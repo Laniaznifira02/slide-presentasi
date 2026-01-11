@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Big Question - Hook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+            --success-green: #00ff88;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* --- HEADLINE SECTION --- */
+        .headline-box {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sub-headline {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-top: 10px;
+            border-bottom: 1px solid var(--accent-red);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .highlight-red {
+            color: var(--accent-red);
+            text-shadow: 0 0 20px rgba(255, 51, 51, 0.4);
+        }
+
+        /* --- SPLIT VISUAL SECTION --- */
+        .split-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            height: 450px;
+        }
+
+        /* Common Card Style */
+        .evidence-card {
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* LEFT SIDE: SUCCESS (The Trap) */
+        .card-left {
+            border-top: 4px solid var(--success-green);
+        }
+
+        .chart-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: grayscale(100%) sepia(100%) hue-rotate(90deg) saturate(200%); /* Matrix Green look */
+            transition: transform 5s ease;
+        }
+        .card-left:hover .chart-img { transform: scale(1.1); }
+
+        .status-label {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success-green);
+            padding: 5px 10px;
+            border: 1px solid var(--success-green);
+            font-size: 0.8rem;
+        }
+
+        /* RIGHT SIDE: CHAOS (The Reality) */
+        .card-right {
+            border-top: 4px solid var(--accent-red);
+            position: relative;
+        }
+
+        .stress-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            filter: contrast(120%) brightness(80%);
+            mix-blend-mode: luminosity;
+        }
+
+        /* Red Alert Overlay */
+        .alert-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(255, 51, 51, 0.3) 100%);
+            z-index: 2;
+            animation: pulseAlert 2s infinite;
+        }
+
+        /* --- STICKY NOTES (The Questions) --- */
+        .sticky-note {
+            position: absolute;
+            background: var(--tape-color);
+            color: #000;
+            padding: 15px;
+            width: 200px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+            line-height: 1.1;
+            text-align: center;
+            animation: popUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Pin for sticky note */
+        .sticky-note::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: 50%;
+            width: 10px; height: 10px;
+            background: red;
+            border-radius: 50%;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Tape Label */
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            background-color: var(--tape-color);
+            color: #000;
+            padding: 5px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        /* Animations */
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0) rotate(0deg); opacity: 0; }
+            to { transform: scale(1) rotate(var(--r)); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .split-view { grid-template-columns: 1fr; height: auto; }
+            .evidence-card { height: 250px; }
+            h1 { font-size: 2rem; }
+            .sticky-note { width: 150px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- HEADLINE -->
+        <div class="headline-box">
+            <div class="sub-headline">FASE 1: AKUISISI SELESAI</div>
+            <h1>
+                ANDA SUDAH TAHU CARA MENDAPATKAN <br>
+                1.000 KREATOR.
+            </h1>
+            <h1 style="margin-top: 10px;">
+                TAPI, APAKAH ANDA <span class="highlight-red">SIAP MENGELOLANYA?</span>
+            </h1>
+        </div>
+
+        <!-- SPLIT VISUAL -->
+        <div class="split-view">
+            
+            <!-- LEFT: THE DREAM (Graph) -->
+            <div class="evidence-card card-left">
+                <div class="status-label">STATUS: TARGET ACHIEVED</div>
+                <!-- Placeholder Graph Image -->
+                <img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?q=80&w=1000&auto=format&fit=crop" class="chart-img" alt="Graph Rising">
+                
+                <div style="position: absolute; bottom: 20px; left: 20px; font-size: 3rem; font-family: 'Anton'; color: var(--success-green); text-shadow: 0 0 10px var(--success-green);">
+                    +1,000 <span style="font-size: 1rem; vertical-align: middle;">CREATORS</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: THE NIGHTMARE (Stress) -->
+            <div class="evidence-card card-right">
+                <div class="tape">REALITA LAPANGAN</div>
+                <div class="alert-overlay"></div>
+                
+                <!-- Placeholder Stressed Person Image -->
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000&auto=format&fit=crop" class="stress-img" alt="Stressed Admin">
+
+                <!-- STICKY NOTES (The Questions) -->
+                <!-- Note 1 -->
+                <div class="sticky-note" style="top: 20%; left: 10%; --r: -5deg; animation-delay: 0.5s;">
+                    Siapa yang chat satu per satu?
+                </div>
+
+                <!-- Note 2 -->
+                <div class="sticky-note" style="top: 50%; right: 10%; --r: 3deg; animation-delay: 1s;">
+                    Siapa yang nagih konten?
+                </div>
+
+                <!-- Note 3 -->
+                <div class="sticky-note" style="bottom: 15%; left: 20%; --r: -2deg; animation-delay: 1.5s; background: #fff; border: 2px solid red;">
+                    Siapa rekap Excel manual?
+                </div>
+
+                <!-- Stamp -->
+                <div style="position: absolute; bottom: 10px; right: 10px; border: 3px solid red; color: red; padding: 5px; font-family: 'Anton'; transform: rotate(-10deg); opacity: 0.8;">
+                    SYSTEM FAILURE
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

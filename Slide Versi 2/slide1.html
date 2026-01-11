@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Missing Piece - Opening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background (Radar/Blueprint) */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Vignette Overlay */
+        .vignette {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, black 120%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- TYPOGRAPHY SIDE (LEFT) --- */
+        .text-area {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-red);
+        }
+
+        .module-label {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--tape-color);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 6rem;
+            line-height: 0.9;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            text-shadow: 5px 5px 0px rgba(0,0,0,0.5);
+        }
+
+        .highlight-red {
+            color: var(--accent-red);
+            display: block;
+        }
+
+        .subtitle-box {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-top: 1px solid var(--tape-color);
+            position: relative;
+            max-width: 600px;
+        }
+
+        .subtitle-text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #ccc;
+            border-right: 2px solid var(--accent-red);
+            white-space: normal;
+            overflow: hidden;
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+
+        /* Tape Label */
+        .tape {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            background-color: var(--tape-color);
+            color: #000;
+            padding: 5px 25px;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            font-size: 1.4rem;
+            transform: rotate(2deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+
+        /* --- VISUAL SIDE (RIGHT) - EVIDENCE STACK --- */
+        .visual-area {
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .evidence-stack {
+            position: relative;
+            width: 350px;
+            height: auto;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .evidence-img {
+            position: absolute;
+            width: 100%;
+            border: 10px solid #fff;
+            border-bottom: 40px solid #fff; /* Polaroid style */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+        }
+
+        /* Layer 1: Background Data (Menu Report) */
+        .img-back {
+            transform: translateZ(-50px) rotate(-5deg) translateX(-40px);
+            opacity: 0.6;
+            filter: grayscale(100%) contrast(120%);
+            z-index: 1;
+        }
+
+        /* Layer 2: Main Focus (Chat Broadcast) */
+        .img-front {
+            transform: translateZ(0px) rotate(5deg);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Glitch Overlay for Front Image */
+        .glitch-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://flxr2.com/ott/Galeri%20Onthetok/chat%20broadcast.png') no-repeat center/cover;
+            opacity: 0.5;
+            mix-blend-mode: hard-light;
+            z-index: 3;
+            animation: glitch-anim 3s infinite alternate;
+            pointer-events: none;
+            /* Adjusting for the border */
+            top: 10px; left: 10px; width: calc(100% - 20px); height: calc(100% - 50px); 
+        }
+
+        /* Stamp */
+        .stamp {
+            position: absolute;
+            bottom: -40px;
+            right: -20px;
+            border: 4px solid var(--accent-red);
+            color: var(--accent-red);
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            text-transform: uppercase;
+            font-family: 'Anton', sans-serif;
+            transform: rotate(-15deg);
+            opacity: 0.7;
+            letter-spacing: 5px;
+            mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            -webkit-mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            z-index: 10;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); }
+            20% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(0% 0 90% 0); transform: translate(2px, -2px); }
+            100% { clip-path: inset(90% 0 0% 0); transform: translate(-2px, 2px); }
+        }
+
+        @keyframes blinkCursor {
+            50% { border-color: transparent; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; text-align: center; }
+            .text-area { border-left: none; padding: 0; display: flex; flex-direction: column; align-items: center; }
+            h1 { font-size: 4rem; }
+            .visual-area { height: 400px; margin-top: 2rem; }
+            .evidence-stack { width: 250px; }
+            .subtitle-box { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="vignette"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: TEXT CONTENT -->
+        <div class="text-area">
+            <span class="module-label">// SYSTEM_BOOT: MODULE_01</span>
+            
+            <h1>
+                THE MISSING <br>
+                <span class="highlight-red">PIECE OF</span> <br>
+                SCALE-UP
+            </h1>
+
+            <div class="subtitle-box">
+                <div class="tape">CASE FILE: OPENED</div>
+                <p class="subtitle-text">
+                    > Mengubah Ribuan Data Kreator Menjadi Aset Profit.<br>
+                    > Status: <span style="color:var(--accent-red)">Automasi WhatsApp & CRM OnTheTok Active.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL EVIDENCE -->
+        <div class="visual-area">
+            <div class="evidence-stack">
+                
+                <!-- Background Image: Menu Report (Data) -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/Menu%20Report.png" class="evidence-img img-back" alt="Report Data">
+                
+                <!-- Foreground Image: Chat Broadcast (Action) -->
+                <div style="position: relative; z-index: 2;">
+                    <img src="https://flxr2.com/ott/Galeri%20Onthetok/chat%20broadcast.png" class="evidence-img img-front" alt="Chat Broadcast">
+                    <!-- Glitch Effect Layer -->
+                    <div class="glitch-overlay"></div>
+                </div>
+
+                <!-- Stamp Decoration -->
+                <div class="stamp">SOLVED</div>
+
+                <!-- Floating Elements -->
+                <div style="position: absolute; top: -20px; right: -30px; font-family: 'Caveat'; color: var(--tape-color); font-size: 1.5rem; transform: rotate(10deg);">
+                    Evidence #001
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

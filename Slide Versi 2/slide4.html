@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnTheTok Solution - Revised</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #333 0%, #1a1a1a 70%),
+                linear-gradient(0deg, rgba(0,0,0,0.8), transparent); 
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background (Original Style) */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr; /* Text lebih lebar agar konten jelas */
+            gap: 4rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT SIDE: CONTENT & MESSAGE --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .header-group {
+            margin-bottom: 10px;
+        }
+
+        .tape-label {
+            background-color: var(--tape-color);
+            color: #000;
+            padding: 5px 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            font-weight: bold;
+            width: fit-content;
+            transform: rotate(-2deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: var(--accent-red);
+        }
+
+        /* Glass Card (Original Style) */
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--accent-red);
+            padding: 1.5rem;
+            position: relative;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+
+        .question-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .card-heading {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* --- RIGHT SIDE: VISUAL COMPOSITION --- */
+        .visual-area {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Logo Wrapper (Floating Object) */
+        .logo-wrapper {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+            z-index: 2;
+            margin-bottom: 50px; /* Pushes the logo up */
+        }
+
+        .ott-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+        }
+
+        /* Fact Box (White Paper Style - Original) */
+        .fact-box {
+            background: var(--paper-white);
+            color: #000;
+            padding: 1.5rem;
+            width: 280px;
+            transform: rotate(3deg);
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+            font-family: 'Share Tech Mono', monospace;
+            position: absolute;
+            bottom: 20px; /* Moved down to align with card */
+            right: -20px;
+            z-index: 3;
+        }
+        
+        .pin {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle at 30% 30%, #ff5555, #990000);
+            border-radius: 50%;
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .handwritten-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            line-height: 1.2;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Stamp */
+        .stamp {
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            border: 4px solid var(--accent-red);
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            font-family: 'Anton', sans-serif;
+            transform: rotate(-10deg);
+            opacity: 0.8;
+            mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            -webkit-mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            mix-blend-mode: multiply;
+        }
+
+        /* Decorative Icons around Logo */
+        .floating-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.7;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; gap: 2rem; }
+            .visual-area { height: 300px; order: -1; }
+            .logo-wrapper { width: 150px; height: 150px; }
+            .fact-box { position: relative; bottom: auto; right: auto; width: 90%; transform: rotate(1deg); margin-top: 20px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: CONTENT (The Message) -->
+        <div class="text-area">
+            
+            <div class="header-group">
+                <div class="tape-label">THE SOLUTION</div>
+                <h1>ONTHETOK: <br> <span>AFFILIATE CRM & AUTOMATION</span></h1>
+            </div>
+
+            <!-- Point 1: OS Definition -->
+            <div class="question-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-server"></i> BUKAN SEKADAR TOOLS
+                </div>
+                <div class="card-body">
+                    Kami bukan hanya alat broadcast biasa. Kami adalah <strong>Sistem Operasi (OS)</strong> untuk mengelola seluruh tim Affiliate Anda secara terpusat.
+                </div>
+            </div>
+
+            <!-- Point 2: The Goal -->
+            <div class="question-card" style="border-left-color: #fff;">
+                <div class="card-heading">
+                    <i class="fa-solid fa-bullseye"></i> FOKUS UTAMA
+                </div>
+                <div class="card-body">
+                    Memastikan setiap sampel yang keluar, <span style="color: var(--accent-red); font-weight:bold;">KEMBALI</span> dalam bentuk konten & omzet.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: VISUAL (The Object & Philosophy) -->
+        <div class="visual-area">
+            
+            <!-- Floating Icons (Context) -->
+            <div class="floating-icon" style="top: 10%; left: 10%; color: #25D366; animation-delay: 0s;">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="floating-icon" style="top: 20%; right: 10%; color: #ff0050; animation-delay: 1s;">
+                <i class="fa-brands fa-tiktok"></i>
+            </div>
+
+            <!-- Main Object: Logo -->
+            <div class="logo-wrapper">
+                <img src="https://flxr2.com/ott/logo.png" alt="OnTheTok Logo" class="ott-logo">
+            </div>
+
+            <!-- The "Paper" Note (Filosofi) -->
+            <div class="fact-box">
+                <div class="pin"></div>
+                <p style="font-weight: bold; border-bottom: 1px dashed #999; padding-bottom: 5px; margin-bottom: 10px;">
+                    FILOSOFI KAMI:
+                </p>
+                <div class="handwritten-note">
+                    "Menggabungkan sentuhan personal WhatsApp dengan kecanggihan Robot Otomasi."
+                </div>
+                
+                <!-- Stamp -->
+                <div class="stamp">HYBRID SYSTEM</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

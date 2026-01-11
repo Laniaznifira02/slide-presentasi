@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusion & Business Benefits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --success-green: #00ff88;
+            --tech-blue: #00f3ff;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 1300px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT: TEXT CONTENT --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .highlight-tech {
+            color: var(--tech-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        /* Benefit List */
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #555;
+            padding: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+            border-left-color: var(--success-green);
+        }
+
+        .b-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .b-desc {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* --- RIGHT: VISUAL COMPARISON (BEFORE vs AFTER) --- */
+        .visual-area {
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Card Container */
+        .comparison-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Common Card Style */
+        .comp-card {
+            width: 300px;
+            height: 400px;
+            position: absolute;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+
+        /* 1. BEFORE CARD (The Problem) */
+        .card-before {
+            background: #2a1a1a; /* Dark Red tint */
+            border: 1px solid var(--accent-red);
+            transform: rotate(-5deg) translateX(-50px) translateZ(-50px);
+            z-index: 1;
+            opacity: 0.6;
+            filter: grayscale(50%);
+        }
+
+        .card-before:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+            z-index: 10;
+        }
+
+        .stamp-fail {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            border: 5px solid var(--accent-red);
+            color: var(--accent-red);
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 5px 20px;
+            font-family: 'Anton', sans-serif;
+            opacity: 0.5;
+            mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            -webkit-mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+        }
+
+        /* 2. AFTER CARD (The Solution) */
+        .card-after {
+            background: #1a2a20; /* Dark Green tint */
+            border: 1px solid var(--success-green);
+            transform: rotate(5deg) translateX(50px) translateZ(0px);
+            z-index: 5;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .card-after:hover {
+            transform: rotate(0deg) scale(1.05) translateX(50px);
+        }
+
+        .stamp-success {
+            position: absolute;
+            bottom: 20px; right: 20px;
+            border: 3px solid var(--success-green);
+            color: var(--success-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            transform: rotate(-10deg);
+            font-family: 'Anton', sans-serif;
+            background: rgba(0,0,0,0.5);
+        }
+
+        /* Visual Elements inside cards */
+        .card-header {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+        }
+
+        /* Tape Label */
+        .tape-conclusion {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tape-color);
+            color: #000;
+            padding: 5px 30px;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            font-size: 1.5rem;
+            z-index: 20;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; }
+            .visual-area { height: 450px; order: -1; }
+            .comp-card { width: 250px; height: 350px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: TEXT CONTENT -->
+        <div class="text-area">
+            <h1>
+                FOKUS STRATEGI, <br>
+                <span class="highlight-tech">BIARKAN ONTHETOK URUS TEKNIS</span>
+            </h1>
+
+            <div class="benefit-list">
+                <!-- Benefit 1 -->
+                <div class="benefit-item">
+                    <div class="b-title">
+                        <i class="fa-solid fa-users-gear" style="color: var(--tech-blue);"></i>
+                        EFISIENSI TIM (LEAN TEAM)
+                    </div>
+                    <div class="b-desc">
+                        1 Admin bisa handle <strong>1.000+ Kreator</strong>. Tidak perlu rekrut pasukan admin yang membebani payroll.
+                    </div>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="benefit-item">
+                    <div class="b-title">
+                        <i class="fa-solid fa-piggy-bank" style="color: var(--success-green);"></i>
+                        COST SAVING
+                    </div>
+                    <div class="b-desc">
+                        Mengurangi kerugian sampel yang dibawa kabur. Setiap rupiah yang keluar untuk sampel lebih terjamin.
+                    </div>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="benefit-item">
+                    <div class="b-title">
+                        <i class="fa-solid fa-chart-line" style="color: var(--tape-color);"></i>
+                        DATA DRIVEN & SCALABLE
+                    </div>
+                    <div class="b-desc">
+                        Keputusan berdasarkan data real-time. Siap scale-up gila-gilaan tanpa takut operasional meledak.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL COMPARISON -->
+        <div class="visual-area">
+            <div class="tape-conclusion">CASE CLOSED</div>
+
+            <div class="comparison-wrapper">
+                
+                <!-- CARD 1: BEFORE (PROBLEM) -->
+                <div class="comp-card card-before">
+                    <div class="card-header" style="color: var(--accent-red);">
+                        <i class="fa-solid fa-triangle-exclamation"></i> MANUAL WAY
+                    </div>
+                    
+                    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 15px;">
+                        <div class="stat-row">
+                            <span>Admin Load:</span>
+                            <span style="color: var(--accent-red);">Overwhelmed</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Sample Loss:</span>
+                            <span style="color: var(--accent-red);">High (30%+)</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Data:</span>
+                            <span style="color: var(--accent-red);">Blind/Guess</span>
+                        </div>
+                    </div>
+
+                    <div class="stamp-fail">INEFFICIENT</div>
+                </div>
+
+                <!-- CARD 2: AFTER (SOLUTION) -->
+                <div class="comp-card card-after">
+                    <div class="card-header" style="color: var(--success-green);">
+                        <i class="fa-solid fa-robot"></i> ONTHETOK WAY
+                    </div>
+
+                    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 15px;">
+                        <div class="stat-row">
+                            <span>Admin Load:</span>
+                            <span style="color: var(--success-green);">1 vs 1000</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Sample Loss:</span>
+                            <span style="color: var(--success-green);">Minimized</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>ROI:</span>
+                            <span style="color: var(--success-green);">Maximized 🚀</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Graph going up -->
+                    <div style="height: 50px; border-bottom: 2px solid #fff; display: flex; align-items: flex-end; gap: 5px;">
+                        <div style="width: 20%; height: 30%; background: #333;"></div>
+                        <div style="width: 20%; height: 50%; background: #444;"></div>
+                        <div style="width: 20%; height: 40%; background: #555;"></div>
+                        <div style="width: 20%; height: 80%; background: var(--success-green);"></div>
+                    </div>
+
+                    <div class="stamp-success">OPTIMIZED</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

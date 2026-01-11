@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centralized Performance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --tech-blue: #00f3ff;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+            --purple-fyp: #d600ff; /* Warna khas FYP/TikTok */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT: TEXT CONTENT --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .highlight-purple {
+            color: var(--purple-fyp);
+            text-shadow: 0 0 15px rgba(214, 0, 255, 0.4);
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            border-left: 4px solid #555;
+            padding-left: 15px;
+        }
+
+        .old-way {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .new-way {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* Data List */
+        .data-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .data-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            border: 1px solid #333;
+        }
+
+        /* FYP Alert Box */
+        .fyp-box {
+            background: linear-gradient(90deg, rgba(214, 0, 255, 0.1), transparent);
+            border: 1px solid var(--purple-fyp);
+            padding: 1rem;
+            margin-top: 10px;
+            position: relative;
+            animation: pulseBorder 2s infinite;
+        }
+
+        .fyp-label {
+            position: absolute;
+            top: -10px; right: 10px;
+            background: var(--purple-fyp);
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 2px 8px;
+        }
+
+        /* --- RIGHT: VISUAL DASHBOARD --- */
+        .visual-area {
+            position: relative;
+            height: 650px;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Monitor Screen Container */
+        .monitor-screen {
+            width: 100%;
+            transform: rotateY(-10deg) rotateX(5deg);
+            box-shadow: -20px 20px 50px rgba(0,0,0,0.8);
+            border: 2px solid #333;
+            background: #000;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s;
+        }
+
+        .monitor-screen:hover {
+            transform: rotateY(0) rotateX(0) scale(1.02);
+        }
+
+        .dashboard-img {
+            width: 100%;
+            display: block;
+            opacity: 0.9;
+            filter: contrast(110%);
+        }
+
+        /* Floating Stats Cards (Pop-up effect) */
+        .stat-card {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--tech-blue);
+            padding: 10px 20px;
+            color: var(--tech-blue);
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .stat-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            color: #ccc;
+            display: block;
+            margin-bottom: -5px;
+        }
+
+        /* Tape Label */
+        .tape-live {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--tape-color);
+            color: #000;
+            padding: 2px 15px;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            z-index: 20;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Animations */
+        @keyframes pulseBorder {
+            0% { box-shadow: 0 0 5px rgba(214, 0, 255, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(214, 0, 255, 0.5); }
+            100% { box-shadow: 0 0 5px rgba(214, 0, 255, 0.2); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateZ(20px); }
+            50% { transform: translateY(-10px) translateZ(20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; }
+            .visual-area { height: 400px; order: -1; }
+            .monitor-screen { width: 100%; transform: none; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: TEXT CONTENT -->
+        <div class="text-area">
+            <h1>
+                PANTAU PERFORMA <br>
+                <span class="highlight-purple">TANPA SCROLL TIKTOK</span>
+            </h1>
+
+            <!-- Comparison -->
+            <div class="comparison-box">
+                <div class="old-way">Rekap Manual Excel (Rumit & Lama)</div>
+                <div class="new-way">
+                    <i class="fa-solid fa-arrow-right" style="color: var(--tech-blue);"></i> 
+                    Auto-Sync Dashboard
+                </div>
+            </div>
+
+            <!-- Data Points -->
+            <div class="data-list">
+                <div class="data-item"><i class="fa-solid fa-link" style="color: #ccc;"></i> Link Video</div>
+                <div class="data-item"><i class="fa-solid fa-eye" style="color: var(--tech-blue);"></i> Total Views</div>
+                <div class="data-item"><i class="fa-solid fa-heart" style="color: var(--accent-red);"></i> Likes Count</div>
+                <div class="data-item"><i class="fa-solid fa-share" style="color: var(--tape-color);"></i> Shares</div>
+            </div>
+
+            <!-- FYP Alert -->
+            <div class="fyp-box">
+                <div class="fyp-label">INSTANT INSIGHT</div>
+                <p style="margin: 0; font-size: 1.2rem;">
+                    <strong>General Report:</strong> Evaluasi total campaign dalam satu klik. Langsung tahu siapa yang <span style="color: var(--purple-fyp); font-weight:bold;">FYP</span> hari ini.
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL DASHBOARD -->
+        <div class="visual-area">
+            
+            <!-- Floating Stats (Simulating Live Data) -->
+            <div class="stat-card" style="top: 20%; right: -20px; animation-delay: 0s;">
+                <span class="stat-label">TOTAL VIEWS</span>
+                1.2M+
+            </div>
+
+            <div class="stat-card" style="bottom: 20%; left: -20px; border-color: var(--accent-red); color: var(--accent-red); animation-delay: 1s;">
+                <span class="stat-label">ENGAGEMENT</span>
+                8.5%
+            </div>
+
+            <!-- Main Monitor -->
+            <div class="monitor-screen">
+                <div class="tape-live">LIVE SURVEILLANCE</div>
+                
+                <!-- Menggunakan gambar Menu Report -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/Menu%20Report.png" alt="OnTheTok Dashboard" class="dashboard-img">
+                
+                <!-- Overlay Grid for Tech Feel -->
+                <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none;"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

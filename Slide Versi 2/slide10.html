@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retention & Gamification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --gold-reward: #ffd700; /* Warna Emas untuk Reward */
+            --money-green: #00ff88;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT: TEXT CONTENT --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .highlight-gold {
+            color: var(--gold-reward);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Cost Warning Box */
+        .cost-warning {
+            border: 1px dashed #555;
+            padding: 10px;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* Strategy Card */
+        .strategy-card {
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 4px solid var(--gold-reward);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .strategy-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-box {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        /* Result Stamp */
+        .fact-box {
+            background: var(--paper-white);
+            color: #000;
+            padding: 1rem;
+            transform: rotate(-1deg);
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.5);
+            position: relative;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        .stamp-profit {
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            border: 3px solid var(--money-green);
+            color: var(--money-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            transform: rotate(15deg);
+            font-family: 'Anton', sans-serif;
+            background: #000;
+            z-index: 2;
+        }
+
+        /* --- RIGHT: VISUAL MISSION FILE --- */
+        .visual-area {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* The File Folder (Database) */
+        .mission-file {
+            width: 320px;
+            height: 400px;
+            background: #d2b48c; /* Manila folder color */
+            position: relative;
+            transform: rotate(5deg);
+            box-shadow: 10px 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* Folder Tab */
+        .mission-file::before {
+            content: 'AGENT: ACTIVE';
+            position: absolute;
+            top: -30px; left: 0;
+            width: 150px; height: 30px;
+            background: #c1a278;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            font-weight: bold;
+            color: #3e2723;
+            font-size: 0.8rem;
+        }
+
+        /* Paper inside folder */
+        .paper-sheet {
+            background: #fff;
+            width: 90%;
+            height: 90%;
+            margin: auto;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            padding: 20px;
+            color: #000;
+            font-family: sans-serif;
+            position: relative;
+        }
+
+        /* Reward Card (Clipped on top) */
+        .reward-card {
+            position: absolute;
+            top: 50px; right: -40px;
+            width: 180px;
+            background: #000;
+            border: 2px solid var(--gold-reward);
+            padding: 15px;
+            transform: rotate(10deg);
+            box-shadow: 5px 10px 20px rgba(0,0,0,0.6);
+            z-index: 10;
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .reward-icon {
+            font-size: 3rem;
+            color: var(--gold-reward);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        /* Zero Cost Sticker */
+        .sticker-cost {
+            position: absolute;
+            bottom: 20px; left: -30px;
+            background: var(--accent-red);
+            color: #fff;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-15deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            font-family: 'Anton', sans-serif;
+            z-index: 10;
+            border: 2px dashed #fff;
+        }
+
+        /* Tape */
+        .tape-top {
+            position: absolute;
+            top: -15px; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 30px;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(-2deg);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: rotate(10deg) translateY(0); }
+            50% { transform: rotate(10deg) translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; gap: 2rem; }
+            .visual-area { height: 400px; order: -1; }
+            .mission-file { width: 280px; height: 350px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: TEXT CONTENT -->
+        <div class="text-area">
+            <h1>
+                JANGAN CUMA CARI BARU, <br>
+                <span class="highlight-gold">KELOLA YANG LAMA!</span>
+            </h1>
+
+            <!-- Cost Warning -->
+            <div class="cost-warning">
+                <i class="fa-solid fa-triangle-exclamation"></i> 
+                FAKTA: Mencari kreator baru = Biaya Sampel + Shipping (Mahal).
+            </div>
+
+            <!-- Strategy -->
+            <div class="strategy-card">
+                <div class="strategy-title">
+                    <i class="fa-solid fa-rotate-right" style="color: var(--gold-reward);"></i>
+                    OPERATION: RE-ACTIVATE
+                </div>
+                <p style="color: #ccc; margin: 0 0 10px 0;">
+                    Gunakan database OnTheTok untuk mengajak kreator lama (yang sudah pegang barang) ikut <strong>Challenge Berhadiah</strong>.
+                </p>
+                
+                <div class="example-box">
+                    <div style="color: var(--gold-reward); font-weight:bold; margin-bottom:5px;">MISSION EXAMPLES:</div>
+                    • "Video terbanyak bulan ini = Bonus Tunai" 💵<br>
+                    • "Views tertinggi = iPhone 15" 📱
+                </div>
+            </div>
+
+            <!-- Result -->
+            <div class="fact-box">
+                <div class="stamp-profit">PURE PROFIT</div>
+                <p style="font-weight: bold; margin: 0;">HASILNYA:</p>
+                <p style="margin: 5px 0 0 0;">Omzet naik tanpa keluar biaya sampel baru.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL MISSION FILE -->
+        <div class="visual-area">
+            
+            <!-- The File (Database) -->
+            <div class="mission-file">
+                <div class="tape-top"></div>
+                <div class="paper-sheet">
+                    <h3 style="margin-top:0; border-bottom: 2px solid #000;">CREATOR PROFILE</h3>
+                    <div style="display:flex; gap:10px; margin-bottom:10px;">
+                        <div style="width:60px; height:60px; background:#ccc;"></div>
+                        <div>
+                            <strong>Name:</strong> @Creator01<br>
+                            <strong>Status:</strong> <span style="color:red">INACTIVE</span><br>
+                            <strong>Sample:</strong> Received ✅
+                        </div>
+                    </div>
+                    <p style="font-size:0.8rem; color:#555;">
+                        Subject has product but stopped posting. Needs incentive trigger.
+                    </p>
+                    
+                    <!-- Reactivation Stamp on Paper -->
+                    <div style="border: 2px solid var(--gold-reward); color: var(--gold-reward); font-weight:bold; text-align:center; padding:5px; margin-top:20px; transform:rotate(-5deg);">
+                        TARGET FOR CHALLENGE
+                    </div>
+                </div>
+
+                <!-- Reward Card (The Trigger) -->
+                <div class="reward-card">
+                    <i class="fa-solid fa-trophy reward-icon"></i>
+                    <div style="color: #fff; font-family: 'Anton'; font-size: 1.2rem;">REWARD POOL</div>
+                    <div style="color: var(--gold-reward); font-size: 0.9rem;">IPHONE / CASH</div>
+                </div>
+
+                <!-- Zero Cost Sticker (The Benefit) -->
+                <div class="sticker-cost">
+                    <span style="font-size: 2rem; line-height:1;">$0</span>
+                    <span style="font-size: 0.7rem;">SAMPLE COST</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

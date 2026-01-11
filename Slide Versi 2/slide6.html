@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Broadcast & Filtering - Real Evidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --tech-blue: #00f3ff;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2a2a 0%, #0f0f0f 80%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 1300px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Visual area lebih lebar untuk menampung screenshot */
+            gap: 3rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT: TEXT CONTENT --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 20;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .highlight-blue {
+            color: var(--tech-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .step-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #555;
+            padding: 1rem;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .step-card.active {
+            border-left-color: var(--tech-blue);
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+        }
+
+        .step-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* --- RIGHT: VISUAL EVIDENCE TRAIL --- */
+        .visual-area {
+            position: relative;
+            height: 600px;
+            /* Perspective for 3D feel */
+            perspective: 1000px; 
+        }
+
+        /* Common Evidence Photo Style */
+        .evidence-photo {
+            position: absolute;
+            background: #fff;
+            padding: 10px 10px 40px 10px; /* Polaroid bottom */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            width: 220px;
+            z-index: 1;
+        }
+
+        .evidence-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: contrast(110%);
+        }
+
+        .evidence-photo:hover {
+            z-index: 10;
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        /* Specific Positioning */
+        
+        /* 1. Broadcast (Top Left) */
+        .photo-1 {
+            top: 5%;
+            left: 5%;
+            transform: rotate(-5deg);
+        }
+
+        /* 2. Reply (Center) */
+        .photo-2 {
+            top: 25%;
+            left: 35%;
+            transform: rotate(3deg);
+            z-index: 2;
+        }
+
+        /* 3. Database (Bottom Right) */
+        .photo-3 {
+            bottom: 10%;
+            right: 10%;
+            width: 300px; /* Bigger for dashboard */
+            transform: rotate(-2deg);
+            z-index: 3;
+        }
+
+        /* Connecting Lines (Red String) */
+        .red-string {
+            position: absolute;
+            height: 2px;
+            background: var(--accent-red);
+            opacity: 0.6;
+            transform-origin: left center;
+            box-shadow: 0 0 5px var(--accent-red);
+            z-index: 0;
+        }
+
+        /* Tape Label on Photos */
+        .photo-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Caveat', cursive;
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Magnifying Glass Effect on Keyword */
+        .magnifier {
+            position: absolute;
+            top: 40%; 
+            left: 40%;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--tech-blue);
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px var(--tech-blue);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseMag 2s infinite;
+        }
+        
+        .magnifier::after {
+            content: 'MATCH';
+            position: absolute;
+            bottom: -25px;
+            background: var(--tech-blue);
+            color: #000;
+            font-size: 0.8rem;
+            padding: 2px 5px;
+            font-weight: bold;
+        }
+
+        /* Stamp on Final Result */
+        .stamp-final {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            border: 4px solid var(--success-green);
+            color: var(--success-green);
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 5px 15px;
+            transform: rotate(-15deg);
+            font-family: 'Anton', sans-serif;
+            mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            -webkit-mask-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/8399/grunge.png");
+            opacity: 0.9;
+            text-shadow: 0 0 10px rgba(0,255,136,0.5);
+        }
+
+        /* Animations */
+        @keyframes pulseMag {
+            0% { transform: scale(1); box-shadow: 0 0 10px var(--tech-blue); }
+            50% { transform: scale(1.1); box-shadow: 0 0 20px var(--tech-blue); }
+            100% { transform: scale(1); box-shadow: 0 0 10px var(--tech-blue); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; }
+            .visual-area { height: 400px; order: -1; margin-bottom: 20px; }
+            .evidence-photo { width: 150px; }
+            .photo-3 { width: 200px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: EXPLANATION -->
+        <div class="text-area">
+            <h1>
+                JANGKAU RIBUAN, <br>
+                <span class="highlight-blue">FILTER OTOMATIS</span>
+            </h1>
+            
+            <p style="color: #ccc; margin-bottom: 20px; font-size: 1.1rem;">
+                Lihat bagaimana sistem bekerja menyaring "Noise" menjadi "Asset" secara real-time.
+            </p>
+
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-title">1. MASS BROADCAST</div>
+                <div class="step-desc">
+                    Kirim pesan personal ke ribuan database sekaligus. Aman dari banned karena interval dinamis.
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card active">
+                <div class="step-title">2. KEYWORD DETECTION</div>
+                <div class="step-desc">
+                    Sistem membaca balasan. Jika ada kata kunci <strong>"MAU"</strong>, bot langsung bekerja.
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-title">3. DATABASE UPDATE</div>
+                <div class="step-desc">
+                    Kreator yang serius otomatis masuk ke folder "Campaign" tanpa input manual.
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL EVIDENCE (SCREENSHOTS) -->
+        <div class="visual-area">
+            
+            <!-- Connecting Lines (Simulated with CSS rotation/position) -->
+            <!-- Line 1 to 2 -->
+            <div class="red-string" style="width: 250px; top: 20%; left: 15%; transform: rotate(25deg);"></div>
+            <!-- Line 2 to 3 -->
+            <div class="red-string" style="width: 250px; top: 50%; left: 45%; transform: rotate(35deg);"></div>
+
+            <!-- PHOTO 1: BROADCAST -->
+            <div class="evidence-photo photo-1">
+                <!-- Menggunakan gambar Chat Broadcast -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/chat%20broadcast.png" alt="Broadcast Chat">
+                <div class="photo-label">Step 1: Sent</div>
+                <!-- Tape -->
+                <div style="position:absolute; top:-10px; left:30%; width:60px; height:20px; background:var(--tape-color); opacity:0.8; transform:rotate(-2deg);"></div>
+            </div>
+
+            <!-- PHOTO 2: REPLY & FILTER -->
+            <div class="evidence-photo photo-2">
+                <!-- Menggunakan gambar Balasan -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/chat%20balasan%20broadcast.png" alt="Reply Chat">
+                <div class="photo-label">Step 2: Filtered</div>
+                
+                <!-- Magnifier on the keyword area (Simulated position) -->
+                <div class="magnifier">
+                    <i class="fa-solid fa-crosshairs" style="color: var(--tech-blue);"></i>
+                </div>
+
+                <!-- Tape -->
+                <div style="position:absolute; top:-10px; right:30%; width:60px; height:20px; background:var(--tape-color); opacity:0.8; transform:rotate(2deg);"></div>
+            </div>
+
+            <!-- PHOTO 3: RESULT DASHBOARD -->
+            <div class="evidence-photo photo-3">
+                <!-- Menggunakan gambar Menu Campaign -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/Menu%20Campaign.png" alt="Campaign Menu">
+                <div class="photo-label">Step 3: Database</div>
+                
+                <!-- Stamp -->
+                <div class="stamp-final">QUALIFIED</div>
+
+                <!-- Tape -->
+                <div style="position:absolute; top:-10px; left:40%; width:80px; height:25px; background:var(--tape-color); opacity:0.8; transform:rotate(-1deg);"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

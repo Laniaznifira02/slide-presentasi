@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Tracking & Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff3333;
+            --alert-orange: #ff9900;
+            --tape-color: #f0e68c;
+            --paper-white: #f5f5f5;
+            --tech-cyan: #00f3ff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #222 0%, #0f0f0f 90%);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Radar Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 1300px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT: TEXT CONTENT --- */
+        .text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .ghost-text {
+            color: rgba(255, 255, 255, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .ghost-text::after {
+            content: 'GHOST CREATOR';
+            position: absolute;
+            top: 0; left: 0;
+            color: var(--accent-red);
+            animation: glitch-text 3s infinite;
+            clip-path: inset(0 0 0 0);
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--alert-orange);
+            padding: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Fact Box */
+        .fact-box {
+            background: var(--paper-white);
+            color: #000;
+            padding: 1.2rem;
+            transform: rotate(-1deg);
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .stamp-tracked {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            border: 3px solid var(--accent-red);
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            transform: rotate(10deg);
+            font-family: 'Anton', sans-serif;
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* --- RIGHT: VISUAL SURVEILLANCE --- */
+        .visual-area {
+            position: relative;
+            height: 600px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 1. The Dashboard (Base Layer) */
+        .dashboard-screen {
+            width: 90%;
+            max-width: 600px;
+            transform: rotateX(10deg) rotateY(-5deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid #444;
+            position: relative;
+            z-index: 1;
+            background: #000;
+            transition: transform 0.5s;
+        }
+
+        .dashboard-screen img {
+            width: 100%;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* Scanning Line Effect on Dashboard */
+        .scan-bar {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--tech-cyan);
+            box-shadow: 0 0 20px var(--tech-cyan);
+            opacity: 0.6;
+            animation: scanVertical 3s infinite linear;
+            z-index: 2;
+        }
+
+        /* 2. The Alert Popup (Overlay Layer) */
+        .alert-popup {
+            position: absolute;
+            bottom: 50px;
+            right: 0;
+            width: 280px;
+            background: #000;
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 0 30px rgba(255, 51, 51, 0.3);
+            transform: translateZ(50px) rotate(-5deg);
+            z-index: 10;
+            animation: popAlert 0.5s ease-out 1s forwards; /* Delay appearance */
+            opacity: 0;
+        }
+
+        .alert-popup img {
+            width: 100%;
+            display: block;
+        }
+
+        .alert-header {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 3. Connection Line */
+        .connection-line {
+            position: absolute;
+            top: 40%; left: 40%;
+            width: 150px; height: 2px;
+            background: var(--accent-red);
+            transform: rotate(45deg);
+            z-index: 5;
+            opacity: 0;
+            animation: drawLine 0.5s ease-out 1.5s forwards;
+        }
+
+        /* 4. Status Indicator */
+        .status-indicator {
+            position: absolute;
+            top: 30%; left: 20%;
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            z-index: 5;
+            animation: blink 2s infinite;
+        }
+
+        /* Tape */
+        .tape-evidence {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tape-color);
+            color: #000;
+            padding: 2px 15px;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            z-index: 20;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Animations */
+        @keyframes glitch-text {
+            0%, 100% {
+                clip-path: inset(50% 0 30% 0);
+                transform: translate(0, 0);
+            }
+            10% {
+                clip-path: inset(10% 0 85% 0);
+                transform: translate(3px, -1px);
+            }
+            20% {
+                clip-path: inset(90% 0 5% 0);
+                transform: translate(-3px, 1px);
+            }
+            30% {
+                clip-path: inset(40% 0 45% 0);
+                transform: translate(2px, -2px);
+            }
+            40% {
+                clip-path: inset(70% 0 10% 0);
+                transform: translate(-1px, 2px);
+            }
+            50% {
+                clip-path: inset(20% 0 70% 0);
+                transform: translate(1px, -1px);
+            }
+            60% {
+                clip-path: inset(80% 0 5% 0);
+                transform: translate(-2px, 1px);
+            }
+            70% {
+                clip-path: inset(30% 0 60% 0);
+                transform: translate(2px, -1px);
+            }
+            80% {
+                clip-path: inset(60% 0 20% 0);
+                transform: translate(-1px, 2px);
+            }
+            90% {
+                clip-path: inset(10% 0 75% 0);
+                transform: translate(1px, -2px);
+            }
+        }
+
+        @keyframes scanVertical {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        @keyframes popAlert {
+            0% { transform: translateZ(50px) rotate(-5deg) scale(0); opacity: 0; }
+            100% { transform: translateZ(50px) rotate(-5deg) scale(1); opacity: 1; }
+        }
+
+        @keyframes drawLine {
+            0% { width: 0; opacity: 0; }
+            100% { width: 150px; opacity: 1; }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; }
+            .visual-area { height: 400px; order: -1; }
+            .dashboard-screen { width: 100%; transform: rotateX(0) rotateY(0); }
+            .alert-popup { width: 200px; bottom: 20px; right: 20px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        
+        <!-- LEFT: TEXT CONTENT -->
+        <div class="text-area">
+            <h1>
+                STOP KIRIM SAMPEL KE <br>
+                <span class="ghost-text">"GHOST CREATOR"</span>
+            </h1>
+
+            <!-- Point 1 -->
+            <div class="info-card">
+                <div class="info-title">
+                    <i class="fa-solid fa-eye" style="color: var(--alert-orange);"></i>
+                    REAL-TIME TRACKING
+                </div>
+                <p style="color: #ccc; margin: 0; font-size: 1.1rem;">
+                    Integrasi data logistik. Kita tahu persis siapa yang minta, kapan dikirim, dan <strong style="color:#fff">kapan barang TIBA</strong>.
+                </p>
+            </div>
+
+            <!-- Point 2 -->
+            <div class="info-card" style="border-left-color: var(--tech-cyan);">
+                <div class="info-title">
+                    <i class="fa-solid fa-robot" style="color: var(--tech-cyan);"></i>
+                    AUTO-TRIGGER
+                </div>
+                <p style="color: #ccc; margin: 0; font-size: 1.1rem;">
+                    Saat status berubah jadi <strong>"DELIVERED"</strong>, sistem otomatis mengirim pesan pengingat konten.
+                </p>
+            </div>
+
+            <!-- Fact Box -->
+            <div class="fact-box">
+                <div class="stamp-tracked">TRACKED</div>
+                <p style="font-weight: bold; margin-bottom: 5px; font-size: 1.1rem;">HASILNYA:</p>
+                <p style="font-size: 1.1rem;">Tidak ada lagi alasan "Lupa barang sudah sampai". Kreator dipantau 24/7.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: VISUAL SURVEILLANCE -->
+        <div class="visual-area">
+            
+            <!-- 1. MAIN DASHBOARD (EVIDENCE) -->
+            <div class="dashboard-screen">
+                <div class="tape-evidence">LIVE DATA FEED</div>
+                <div class="scan-bar"></div>
+                
+                <!-- Status Indicator Overlay on the image -->
+                <div class="status-indicator">
+                    <i class="fa-solid fa-circle" style="font-size: 8px;"></i> SYSTEM ACTIVE
+                </div>
+
+                <!-- Menggunakan gambar Menu Sample -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/Menu%20Sample%20.png" alt="Sample Dashboard">
+            </div>
+
+            <!-- Connection Line -->
+            <div class="connection-line"></div>
+
+            <!-- 2. ALERT POPUP (ACTION) -->
+            <div class="alert-popup">
+                <div class="alert-header">
+                    <span>⚠ STATUS: DELIVERED</span>
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+                <!-- Menggunakan gambar Info Free Sample Sampai -->
+                <img src="https://flxr2.com/ott/Galeri%20Onthetok/info%20free%20sample%20sampai.png" alt="Auto WA Notification">
+                
+                <div style="padding: 10px; background: #111; color: #ccc; font-size: 0.9rem; font-family: sans-serif;">
+                    > Triggering Auto-Follow Up...<br>
+                    > Sending GForm Link...<br>
+                    <span style="color: var(--success-green);">> SENT.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
